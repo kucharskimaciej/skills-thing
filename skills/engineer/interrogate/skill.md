@@ -9,7 +9,9 @@ Find concrete failures in a change or design. The lead reviewer owns the scope, 
 
 ## 1. Confirm the reviewers
 
-Use the reviewers the user names in the request or their standing instructions. Accept any number of reviewers, with an optional reasoning effort or focus per reviewer. If they provide no roster, ask once which agents or models to use. Use the harness default effort unless the user specifies one. Use the parent model only when the user explicitly requests it.
+Use the reviewers the user names in the request. Otherwise read the YAML block of the project's root `SKILLS_THING.md` and use `interrogate.reviewers`, then `council.members` if the first list is absent or empty. Use the explicit project path or the harness's project root when available. Otherwise use the Git root of the working directory, or the working directory for a non-Git project. Read config from the reviewed project before creating disposable workspaces. Report invalid settings or an unreadable config before using any fallback. If neither list is configured, use the reviewers from the user's standing instructions or ask once which agents or models to use.
+
+Accept any number of reviewers. Resolve each by `agent` or `model` with optional `provider`. Honor each reviewer's optional `effort` and `focus`. Use the harness default effort when omitted. Use the parent model only when the user explicitly requests it.
 
 Example invocation
 

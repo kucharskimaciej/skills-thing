@@ -28,6 +28,14 @@ Before spawning investigators, build the seed context inline: file paths and lin
 
 **Default to the full parallel investigation.** The goal is a complete coverage map, not a minimal one. Document the null, don't skip the search.
 
+### Select agents
+
+For roles the user did not explicitly assign, read the YAML block of `SKILLS_THING.md` from the project being investigated. Use the explicit project path or the harness's project root when available. Otherwise use the Git root of the working directory, or the working directory for a non-Git project.
+
+For each role, use a choice the user explicitly supplied first, then the corresponding `why.investigator` or `why.synthesizer` setting. If that setting is absent or null, use the first configured `council.members` entry. If there is no configured Council roster, use the existing `why investigators` or `why synthesizer` standing setting, then the role's built-in default (`grok-4.7-xhigh-fast` for investigators and `claude-opus-5-5-xhigh` for synthesis).
+
+Resolve each choice by `agent` or `model` with optional `provider` and `effort` using the harness's capabilities. Check the tool access needed for its role. Report invalid settings, an unreadable config, or unavailable selections before proceeding. Ask for a usable selection if needed.
+
 ### Discovery
 
 Before spawning investigators, list the available MCPs from the Cursor environment. Use the available-tools map when present. Otherwise inspect the `mcps/` directory Cursor exposes for enabled MCP servers.
@@ -44,7 +52,7 @@ Map each available MCP to one evidence category:
 
 Source control is always available through git and `gh`. For the other six, classify using the MCP name, server instructions, tool names, and resource descriptors. If an MCP could fit more than one category, choose the one matching its primary evidence. Record ambiguous cases in the coverage map.
 
-Spawn one investigator per category that has a matching MCP, all in a single message so they run concurrently, each owning exactly one tool or MCP. Don't ask one agent to cover multiple MCPs. `model`: the `why investigators` line, default `grok-4.7-xhigh-fast`.
+Spawn one investigator per category that has a matching MCP, all in a single message so they run concurrently, each owning exactly one tool or MCP. Don't ask one agent to cover multiple MCPs. Use the resolved investigator selection for each spawn.
 
 Each investigator's prompt is `references/investigator-prompt.md` filled in, plus:
 - the category playbook `references/sources/<source>.md` for the selected MCP, adapted from the examples in `references/source-playbook.md`
@@ -74,7 +82,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 ## Step 4. Synthesize
 
-Spawn one synthesizer. `model`: the `why synthesizer` line, default `claude-opus-5-5-xhigh`. It gets:
+Spawn one synthesizer using the resolved synthesizer selection. It gets:
 1. The investigator findings, including any null results and any categories skipped with justification
 2. The code anchor
 3. The user's original question

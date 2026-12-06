@@ -62,10 +62,10 @@ evidence that the claim is correct or small.
 A **nit** is a small, local change with no meaningful behavior, API, data,
 security, or architectural impact. Treat uncertain scope as substantial.
 For large suggested changes or uncertain validity, read and run the
-[council skill](../council/SKILL.md) with high-effort agents to assess the
-claim and proposed remedy before implementation. Give council the evidence
-and question being assessed; its implementation-review preparation applies
-when reviewing a completed fix, after authorization exists.
+[council skill](../council/SKILL.md) to assess the claim and proposed remedy
+before implementation. Give council the evidence and question being assessed.
+Its implementation-review preparation applies when reviewing a completed fix,
+after authorization exists.
 
 Apply the verified finding according to its author:
 
@@ -85,10 +85,10 @@ and repository conventions allow it.
 ## Changes and pushes
 
 Review every resulting diff, including rebase results. The babysitting agent
-may review small/nit changes itself. Larger changes require a high-effort
-council review of the completed implementation; an earlier assessment of a
-comment does not replace this review. Follow council's findings and re-review
-requirements while keeping the fix within the authorized scope.
+may review small/nit changes itself. For larger changes, run council on the
+completed implementation even if it already assessed the original comment.
+Follow council's findings and re-review requirements while keeping the fix
+within the authorized scope.
 
 Before every push, run all repository-required local tests and checks on the
 exact tree being pushed, including after a rebase. Proceed only when they

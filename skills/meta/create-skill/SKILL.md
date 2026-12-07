@@ -1,20 +1,20 @@
 ---
 name: create-skill
 description: >-
-  Guides users through creating effective Agent Skills for Cursor. Use when you
-  want to create, write, or author a new skill, or asks about skill structure,
-  best practices, or SKILL.md format.
+  Create or update agent skills for Claude Code, Codex, and Cursor. Use when
+  authoring a skill or choosing its structure, scope, or SKILL.md format.
 ---
-# Creating Skills in Cursor
 
-This skill guides you through creating effective Agent Skills for Cursor. Skills are markdown files that teach the agent how to perform specific tasks: reviewing PRs using team standards, generating commit messages in a preferred format, querying database schemas, or any specialized workflow.
+# Create an agent skill
+
+Put portable instructions in `SKILL.md` and supporting files beside it. Add harness-specific configuration only when the requested behavior needs it.
 
 ## Before You Begin: Gather Requirements
 
 Before creating a skill, gather essential information from the user about:
 
 1. **Purpose and scope**: What specific task or workflow should this skill help with?
-2. **Target location**: Should this be a personal skill (~/.cursor/skills/) or project skill (.cursor/skills/)?
+2. **Target location**: Identify the intended harness and whether the skill belongs to the project or the user. Default to the active harness and reuse an existing skill's location when updating it.
 3. **Trigger scenarios**: When should the agent automatically apply this skill?
 4. **Key domain knowledge**: What specialized information does the agent need that it wouldn't already know?
 5. **Output format preferences**: Are there specific templates, formats, or styles required?
@@ -26,15 +26,7 @@ If you have previous conversation context, infer the skill from what was discuss
 
 ### Gathering Additional Information
 
-If you need clarification, use the AskQuestion tool when available:
-
-```
-Example AskQuestion usage:
-- "Where should this skill be stored?" with options like ["Personal (~/.cursor/skills/)", "Project (.cursor/skills/)"]
-- "Should this skill include executable scripts?" with options like ["Yes", "No"]
-```
-
-If the AskQuestion tool is not available, ask these questions conversationally.
+Ask only when the missing detail would change the skill and the conversation or existing files cannot resolve it. Use the harness's question tool when available.
 
 ---
 
@@ -56,12 +48,15 @@ skill-name/
 
 ### Storage Locations
 
-| Type | Path | Scope |
-|------|------|-------|
-| Personal | ~/.cursor/skills/skill-name/ | Available across all your projects |
-| Project | .cursor/skills/skill-name/ | Shared with anyone using the repository |
+| Harness | Project directory | Personal directory | Explicit invocation |
+|---------|-------------------|--------------------|---------------------|
+| Claude Code | `.claude/skills/<name>/` | `~/.claude/skills/<name>/` | `/<name>` |
+| Codex | `.agents/skills/<name>/` | `~/.agents/skills/<name>/` | `$<name>` |
+| Cursor | `.cursor/skills/<name>/` | `~/.cursor/skills/<name>/` | `/<name>` |
 
-**IMPORTANT**: Never create skills in `~/.cursor/skills-cursor/`. This directory is reserved for Cursor's internal built-in skills and is managed automatically by the system.
+Use the corresponding project directory under the intended root. When targeting both Claude Code and Codex or Cursor, provide the same skill and its supporting files in the requested discovery locations. Codex and Cursor can share `.agents/skills/`.
+
+For a private project skill, follow [`create-private-skill`](../create-private-skill/SKILL.md) for placement and Git verification. Apply the authoring guidance here within those directories.
 
 ### SKILL.md Structure
 
@@ -388,12 +383,12 @@ When helping a user create a skill, follow this process:
 
 Gather information about:
 1. The skill's purpose and primary use case
-2. Storage location (personal vs project)
+2. Target harness and storage scope (personal or project)
 3. Trigger scenarios
 4. Any specific requirements or constraints
 5. Existing examples or patterns to follow
 
-If you have access to the AskQuestion tool, use it for efficient structured gathering. Otherwise, ask conversationally.
+Use the conversation and available project context to resolve these choices.
 
 ### Phase 2: Design
 

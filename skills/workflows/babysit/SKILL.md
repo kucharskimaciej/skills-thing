@@ -62,7 +62,7 @@ evidence that the claim is correct or small.
 A **nit** is a small, local change with no meaningful behavior, API, data,
 security, or architectural impact. Treat uncertain scope as substantial.
 For large suggested changes or uncertain validity, read and run the
-[council skill](../council/SKILL.md) to assess the claim and proposed remedy
+[council skill](../../engineer/council/SKILL.md) to assess the claim and proposed remedy
 before implementation. Give council the evidence and question being assessed.
 Its implementation-review preparation applies when reviewing a completed fix,
 after authorization exists.

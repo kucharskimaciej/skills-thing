@@ -15,11 +15,11 @@ For a Jira key or URL, fetch the issue, acceptance criteria, and clarifications 
 
 Confirm the target repository and base from the task and project context. Check the working tree and preserve unrelated edits. State the rough size and why. Use **small** for a local change with clear existing contracts, **medium** for changes spanning multiple parts or affecting shared behavior, and **hard** for broad, uncertain, or high-impact changes. Size by uncertainty and consequences as well as diff size.
 
-For medium and hard tasks, run [blast-radius](../blast-radius/SKILL.md) before implementation. Apply it to the likely change and current code. Trace affected callers, contracts, and downstream behavior. Probe the assumptions you can test on the current code and carry the rest into the plan as checks for the implemented change. Fold any council review called for here into the planning round below.
+For medium and hard tasks, run [blast-radius](../../engineer/blast-radius/SKILL.md) before implementation. Apply it to the likely change and current code. Trace affected callers, contracts, and downstream behavior. Probe the assumptions you can test on the current code and carry the rest into the plan as checks for the implemented change. Fold any council review called for here into the planning round below.
 
 ## 2. Agree on a plan with Council
 
-Run [Council](../council/SKILL.md) for every size. Give each delegate the spec, likely change, and any blast-radius evidence. Ask each for a plan, alternatives that reduce disruption, likely side effects, and concrete checks. Reconcile findings with the code and get agreement on the selected approach and handling of material risks before editing. Bring any disagreement about scope or material risk that Council cannot resolve to the user.
+Run [Council](../../engineer/council/SKILL.md) for every size. Give each delegate the spec, likely change, and any blast-radius evidence. Ask each for a plan, alternatives that reduce disruption, likely side effects, and concrete checks. Reconcile findings with the code and get agreement on the selected approach and handling of material risks before editing. Bring any disagreement about scope or material risk that Council cannot resolve to the user.
 
 Share the agreed plan in commentary with the behavior it will change, the downstream effects to check, and a rough range for handwritten lines added plus deleted, including tests. Call out generated churn separately. Use the project's or user's review-size limit when available. Otherwise warn when the estimate could reach 400 changed handwritten lines, or when the diff would be hard to review as a single unit. Suggest independently reviewable slices and their order. Treat this as a warning and continue with the agreed scope unless splitting requires a decision about what to deliver.
 
@@ -27,7 +27,7 @@ Share the agreed plan in commentary with the behavior it will change, the downst
 
 Implement the agreed plan on the intended feature branch and run the relevant repository checks. If new evidence materially changes the plan or exposes a new blast radius, revisit the affected planning decisions before continuing. If the task is already satisfied, verify the existing behavior and use its open change request if there is one. When there is no change to publish or babysit, report the evidence and finish.
 
-Run [Interrogate](../interrogate/skill.md) on the actual change before publishing it. Pin the intended base and exact snapshot, including in-scope untracked work. Give reviewers the original spec, agreed plan, and side-effect checks. Use Interrogate's roster selection. If there are no named, configured, or standing Interrogate reviewers, use the Council members who planned the change as the default roster.
+Run [Interrogate](../../engineer/interrogate/skill.md) on the actual change before publishing it. Pin the intended base and exact snapshot, including in-scope untracked work. Give reviewers the original spec, agreed plan, and side-effect checks. Use Interrogate's roster selection. If there are no named, configured, or standing Interrogate reviewers, use the Council members who planned the change as the default roster.
 
 Require evidence on all three review questions:
 
